@@ -17,7 +17,7 @@ What changed from stock kickstart.nvim (2026-08):
     lua_ls + stylua, ty + ruff (Python), phpantom_lsp (PHP),
     terraformls (terraform fmt), buf_ls (Protobuf via `buf lsp` / `buf format`),
     copilot (NES), harper_ls (comment/doc grammar), codebook (code spelling)
-  - added: persistence.nvim (per-directory resume), neotest + neotest-go +
+  - added: auto-session (per-directory resume), neotest + neotest-go +
     neotest-rust, sidekick.nvim (AI CLI terminal + Copilot NES) (lua/custom/plugins/)
 
 The original kickstart guide follows; it is worth reading once.
