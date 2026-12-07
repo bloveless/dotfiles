@@ -7,7 +7,17 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "title_bar": {
+    "show_user_picture": false,
+    "show_user_menu": false
+  },
   "agent_servers": {
+    "antigravity-acp": {
+      "default_config_options": {
+        "thinking_level": "medium"
+      },
+      "type": "registry"
+    },
     "claude-acp": {
       "default_config_options": {
         "mode": "auto"
@@ -122,7 +132,7 @@
     "dock": "left",
   },
   "agent": {
-    "terminal_init_command": "pi",
+    "terminal_init_command": "agy",
     "threads_sidebar": {
       "position": "right"
     },

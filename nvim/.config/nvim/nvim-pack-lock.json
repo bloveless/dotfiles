@@ -17,6 +17,10 @@
       "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
       "src": "https://github.com/catppuccin/nvim"
     },
+    "diffview-plus.nvim": {
+      "rev": "6b51ca09103ca24ad11da718c83800203ab48138",
+      "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
+    },
     "dropbar.nvim": {
       "rev": "f7c6fa21e2a7c32576e7a1791774a3736987f467",
       "src": "https://github.com/Bekaboo/dropbar.nvim"
