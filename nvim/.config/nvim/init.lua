@@ -1,7 +1,7 @@
 --[[
 nvim 2026 rebuild — kickstart.nvim (vim.pack edition) + surgery.
 
-Primary IDE for Go and Rust, with PHP, Python, Terraform, and Protobuf support.
+Primary IDE for Go and Rust, with PHP, Python, Terraform, Protobuf, and Zig support.
 No debugger. Catppuccin macchiato. Formatting via LSP only.
 
 What changed from stock kickstart.nvim (2026-08):
@@ -16,6 +16,7 @@ What changed from stock kickstart.nvim (2026-08):
   - LSP servers: gopls (gofumpt + staticcheck), rust-analyzer (clippy),
     lua_ls + stylua, ty + ruff (Python), phpantom_lsp (PHP),
     terraformls (terraform fmt), buf_ls (Protobuf via `buf lsp` / `buf format`),
+    zls (Zig via `zig fmt`),
     copilot (NES), harper_ls (comment/doc grammar), codebook (code spelling)
   - added: auto-session (per-directory resume), neotest + neotest-go +
     neotest-rust, sidekick.nvim (AI CLI terminal + Copilot NES) (lua/custom/plugins/)
@@ -545,6 +546,7 @@ do
   --  - phpantom_lsp (PHP):  brew install phpantom-lsp
   --  - terraform-ls:        brew install terraform-ls  (formats via terraform fmt)
   --  - buf (Protobuf LSP):  brew install bufbuild/buf/buf  (formats via `buf format`)
+  --  - zls (Zig LSP):       brew install zls  (version must match `zig`; formats via `zig fmt`)
   --  - harper-ls:           brew install harper
   --  - codebook-lsp:        brew install codebook-lsp  (or `cargo install --locked codebook-lsp`)
   --
@@ -693,6 +695,11 @@ do
     -- Installed system-wide via `brew install bufbuild/buf/buf` (or equivalent).
     buf_ls = {},
 
+    -- Zig: zls (completion, navigation, zig fmt)
+    -- Installed system-wide (e.g. `brew install zls`; version must match `zig`).
+    -- Formatting goes through vim.lsp.buf.format (BufWritePre / <leader>f).
+    zls = {},
+
     -- GitHub Copilot LSP: powers sidekick.nvim's Next Edit Suggestions.
     -- Installed system-wide via `brew install copilot-language-server`.
     -- Sign in with `:LspCopilotSignIn`.
@@ -703,7 +710,7 @@ do
     -- SpellCheck is disabled here so `codebook` handles spelling across both
     -- comments and code identifiers without duplicate spelling diagnostics.
     harper_ls = {
-      filetypes = extend_filetypes('harper_ls', { 'proto', 'terraform', 'hcl' }),
+      filetypes = extend_filetypes('harper_ls', { 'proto', 'terraform', 'hcl', 'zig' }),
       settings = {
         ['harper-ls'] = {
           diagnosticSeverity = 'hint',
@@ -772,7 +779,7 @@ do
   --   Go: gopls (gofumpt)      Rust: rust-analyzer (rustfmt)
   --   Lua: stylua               Python: ruff
   --   PHP: phpantom_lsp         Terraform: terraformls (terraform fmt)
-  --   Protobuf: buf_ls (`buf format`)
+  --   Protobuf: buf_ls (`buf format`)   Zig: zls (`zig fmt`)
   --
   -- `vim.lsp.buf.format` only uses clients that support formatting,
   -- so servers like `ty` (type checking only) are automatically skipped.
@@ -891,6 +898,7 @@ do
     'vim',
     'vimdoc',
     'yaml',
+    'zig',
   }
   require('nvim-treesitter').install(parsers)
 
