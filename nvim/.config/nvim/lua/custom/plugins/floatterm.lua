@@ -41,7 +41,7 @@ local function toggle_float_term()
     -- Clean up everything automatically when the shell process exits
     local current_buf = float_term_buf
     vim.api.nvim_create_autocmd('TermClose', {
-      buffer = current_buf,
+      buf = current_buf,
       callback = function()
         -- Delete the terminal buffer (this also closes its active window)
         if vim.api.nvim_buf_is_valid(current_buf) then vim.api.nvim_buf_delete(current_buf, { force = true }) end

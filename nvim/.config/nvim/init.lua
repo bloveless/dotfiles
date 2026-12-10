@@ -96,13 +96,8 @@ do
   -- Sets how neovim will display certain whitespace characters in the editor.
   --  See `:help 'list'`
   --  and `:help 'listchars'`
-  --
-  --  Notice listchars is set using `vim.opt` instead of `vim.o`.
-  --  It is very similar to `vim.o` but offers an interface for conveniently interacting with tables.
-  --   See `:help lua-options`
-  --   and `:help lua-guide-options`
   vim.o.list = true
-  vim.opt.listchars = { tab = '│ ', trail = '·', nbsp = '␣' }
+  vim.o.listchars = { tab = '│ ', trail = '·', nbsp = '␣' }
 
   -- Preview substitutions live, as you type!
   vim.o.inccommand = 'split'
@@ -110,8 +105,10 @@ do
   -- Show which line your cursor is on
   vim.o.cursorline = true
 
-  -- Minimal number of screen lines to keep above and below the cursor.
+  -- Minimal number of screen lines to keep above and below the cursor,
+  -- including past the end of the file (`scrolloffpad`).
   vim.o.scrolloff = 10
+  vim.o.scrolloffpad = 1
 
   -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
   -- instead raise a dialog asking if you wish to save the current file(s)
@@ -206,11 +203,25 @@ do
 
   -- Highlight when yanking (copying) text
   --  Try it with `yap` in normal mode
-  --  See `:help vim.hl.on_yank()`
+  --  See `:help vim.hl.hl_op()`
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
+  })
+
+  -- Disable scrolloffpad in special/terminal windows
+  local scrolloffpad_group = vim.api.nvim_create_augroup('kickstart-scrolloffpad', { clear = true })
+  vim.api.nvim_create_autocmd('FileType', {
+    desc = 'Disable scrolloffpad in special buffers',
+    group = scrolloffpad_group,
+    pattern = { 'neo-tree', 'qf' },
+    callback = function() vim.wo.scrolloffpad = 0 end,
+  })
+  vim.api.nvim_create_autocmd('TermOpen', {
+    desc = 'Disable scrolloffpad in terminal buffers',
+    group = scrolloffpad_group,
+    callback = function() vim.wo.scrolloffpad = 0 end,
   })
 end
 
@@ -230,10 +241,10 @@ do
   --  To inspect plugin state and pending updates, run
   --    :lua vim.pack.update(nil, { offline = true })
   --
-  --  To update plugins, run
-  --    :lua vim.pack.update()
+  --  To update or delete plugins, run
+  --    :packupdate   /   :packdel <name>
   --
-  --  To remove plugins you deleted from config (cleans both disk and lockfile), run
+  --  To remove all plugins you deleted from config (cleans both disk and lockfile), run
   --    :PackClean
   --
   --  The lockfile `nvim-pack-lock.json` lives next to this file and is
@@ -479,26 +490,26 @@ do
       local buf = event.buf
 
       -- Find references for the word under your cursor.
-      vim.keymap.set('n', 'grr', function() fzf.lsp_references() end, { buffer = buf, desc = '[G]oto [R]eferences' })
+      vim.keymap.set('n', 'grr', function() fzf.lsp_references() end, { buf = buf, desc = '[G]oto [R]eferences' })
 
       -- Jump to the implementation of the word under your cursor.
       -- Useful when your language has ways of declaring types without an actual implementation.
-      vim.keymap.set('n', 'gri', function() fzf.lsp_implementations() end, { buffer = buf, desc = '[G]oto [I]mplementation' })
+      vim.keymap.set('n', 'gri', function() fzf.lsp_implementations() end, { buf = buf, desc = '[G]oto [I]mplementation' })
 
       -- Jump to the definition of the word under your cursor.
       -- To jump back, press <C-t>.
-      vim.keymap.set('n', 'grd', function() fzf.lsp_definitions() end, { buffer = buf, desc = '[G]oto [D]efinition' })
+      vim.keymap.set('n', 'grd', function() fzf.lsp_definitions() end, { buf = buf, desc = '[G]oto [D]efinition' })
 
       -- Fuzzy find all the symbols in your current document.
-      vim.keymap.set('n', 'gO', function() fzf.lsp_document_symbols() end, { buffer = buf, desc = 'Open Document Symbols' })
+      vim.keymap.set('n', 'gO', function() fzf.lsp_document_symbols() end, { buf = buf, desc = 'Open Document Symbols' })
 
       -- Fuzzy find all the symbols in your workspace.
-      vim.keymap.set('n', 'gW', function() fzf.lsp_live_workspace_symbols() end, { buffer = buf, desc = 'Open Workspace Symbols' })
+      vim.keymap.set('n', 'gW', function() fzf.lsp_live_workspace_symbols() end, { buf = buf, desc = 'Open Workspace Symbols' })
 
       -- Jump to the type of the word under your cursor.
-      vim.keymap.set('n', 'grt', function() fzf.lsp_typedefs() end, { buffer = buf, desc = '[G]oto [T]ype Definition' })
+      vim.keymap.set('n', 'grt', function() fzf.lsp_typedefs() end, { buf = buf, desc = '[G]oto [T]ype Definition' })
       -- `gry` alias, matching Zed vim-mode's `gy` muscle memory
-      vim.keymap.set('n', 'gry', function() fzf.lsp_typedefs() end, { buffer = buf, desc = '[G]oto [T]ype Definition' })
+      vim.keymap.set('n', 'gry', function() fzf.lsp_typedefs() end, { buf = buf, desc = '[G]oto [T]ype Definition' })
     end,
   })
 end
@@ -573,7 +584,7 @@ do
       -- for LSP related items. It sets the mode, buffer and description for us each time.
       local map = function(keys, func, desc, mode)
         mode = mode or 'n'
-        vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+        vim.keymap.set(mode, keys, func, { buf = event.buf, desc = 'LSP: ' .. desc })
       end
 
       -- Rename the variable under your cursor.
@@ -597,13 +608,13 @@ do
       if client and client:supports_method('textDocument/documentHighlight', event.buf) then
         local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
         vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-          buffer = event.buf,
+          buf = event.buf,
           group = highlight_augroup,
           callback = vim.lsp.buf.document_highlight,
         })
 
         vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-          buffer = event.buf,
+          buf = event.buf,
           group = highlight_augroup,
           callback = vim.lsp.buf.clear_references,
         })
@@ -612,7 +623,7 @@ do
           group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
           callback = function(event2)
             vim.lsp.buf.clear_references()
-            vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buffer = event2.buf }
+            vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buf = event2.buf }
           end,
         })
       end
@@ -862,7 +873,6 @@ do
   local parsers = {
     'bash',
     'css',
-    'diff',
     'go',
     'html',
     'json',
@@ -909,7 +919,7 @@ do
     local has_indent_query = not ts_indent_skip[language] and vim.treesitter.query.get(language, 'indents') ~= nil
 
     -- Enable treesitter based indentation
-    if has_indent_query then vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
+    if has_indent_query then vim.bo[buf].indentexpr = require('nvim-treesitter').indentexpr end
   end
 
   local available_parsers = require('nvim-treesitter').get_available()

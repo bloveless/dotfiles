@@ -111,10 +111,6 @@
       "rev": "b55decda611755171bc5bf8f4c99603a75de4b41",
       "src": "https://github.com/HiPhish/rainbow-delimiters.nvim"
     },
-    "scrollEOF.nvim": {
-      "rev": "e5199e8036420d2a1d56f54b5e4a85cd21692237",
-      "src": "https://github.com/Aasim-A/scrollEOF.nvim"
-    },
     "todo-comments.nvim": {
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
