@@ -17,9 +17,9 @@ What changed from stock kickstart.nvim (2026-08):
     lua_ls + stylua, ty + ruff (Python), phpantom_lsp (PHP),
     terraformls (terraform fmt), buf_ls (Protobuf via `buf lsp` / `buf format`),
     zls (Zig via `zig fmt`),
-    copilot (NES), harper_ls (comment/doc grammar), codebook (code spelling)
+    harper_ls (comment/doc grammar), codebook (code spelling)
   - added: auto-session (per-directory resume), neotest + neotest-go +
-    neotest-rust, sidekick.nvim (AI CLI terminal + Copilot NES) (lua/custom/plugins/)
+    neotest-rust (lua/custom/plugins/)
 
 The original kickstart guide follows; it is worth reading once.
 See `:help` and `:help lua-guide` when stuck.
@@ -440,7 +440,7 @@ do
     -- Derive fzf's highlight colors from the active colorscheme (catppuccin)
     fzf_colors = true,
     -- Use fzf-lua for ALL vim.ui.select calls (native 0.12 picker otherwise).
-    -- Covers sidekick's tool/prompt selects and LSP code actions (`gra`).
+    -- Covers LSP code actions (`gra`) and other vim.ui.select prompts.
     ui_select = {},
     -- ctrl-q: send every result currently shown to quickfix (enter = file_edit_or_qf sends multi-selections there).
     -- `true` keeps fzf-lua's default fzf binds (bind tables replace defaults otherwise).
@@ -700,11 +700,6 @@ do
     -- Formatting goes through vim.lsp.buf.format (BufWritePre / <leader>f).
     zls = {},
 
-    -- GitHub Copilot LSP: powers sidekick.nvim's Next Edit Suggestions.
-    -- Installed system-wide via `brew install copilot-language-server`.
-    -- Sign in with `:LspCopilotSignIn`.
-    copilot = {},
-
     -- Harper: grammar & prose checking in comments and markdown.
     -- Installed system-wide via `brew install harper`.
     -- SpellCheck is disabled here so `codebook` handles spelling across both
@@ -823,14 +818,6 @@ do
       --
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
       preset = 'default',
-
-      -- <Tab> chain: snippet jump -> sidekick's Copilot Next Edit Suggestion
-      -- (jump to / apply it) -> fall back to a literal <Tab>.
-      ['<Tab>'] = {
-        'snippet_forward',
-        function() return require('sidekick').nes_jump_or_apply() end,
-        'fallback',
-      },
     },
 
     appearance = {
