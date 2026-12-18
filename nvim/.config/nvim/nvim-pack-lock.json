@@ -111,6 +111,10 @@
       "rev": "b55decda611755171bc5bf8f4c99603a75de4b41",
       "src": "https://github.com/HiPhish/rainbow-delimiters.nvim"
     },
+    "rex-navigator.nvim": {
+      "rev": "f119e181a27030efda5a167e46fb58de4201ccbe",
+      "src": "https://github.com/baggiponte/rex-navigator.nvim"
+    },
     "todo-comments.nvim": {
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
